@@ -167,3 +167,4 @@ Auth0.IdentityProvider.API/
 - `/login` endpoint'i test ve prototipleme amacıyla client secret içerir. Web tarayıcı veya mobil istemciler gibi public client'larda secret kullanmak güvenli değildir.
 - CORS politikası test kolaylığı için tüm origin'lere açıktır. Üretimde sadece güvenilen domain'ler izin verilmelidir.
 - Auth0 erişim tokenı belirtilen audience için üretilmezse `/auth-test` endpoint'i yetkilendirme hatası verebilir.
+
