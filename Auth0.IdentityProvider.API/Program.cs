@@ -17,7 +17,7 @@ builder.Services.AddAuthentication().AddJwtBearer(options =>
 
 builder.Services.AddAuthorization();
 
-builder.Services.AddHttpClient();
+builder.Services.AddHttpClient(); // IHttpClientFactory kullanma ihtiyacı duyduğumuz için inject ettik
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -49,6 +49,7 @@ app.UseSwaggerUI(opt =>
     opt.RoutePrefix = "swagger";
 });
 
+
 app.MapGet("/register", async (IHttpClientFactory httpClientFactory, CancellationToken cancellationToken) =>
 {
     var client = httpClientFactory.CreateClient("Auth0-Register");
@@ -59,7 +60,7 @@ app.MapGet("/register", async (IHttpClientFactory httpClientFactory, Cancellatio
         ["username"] = "ahmetdilli",
         ["email"] = "ahmetdilliblgsyr@gmail.com",
         ["password"] = "Password12!",
-        ["connection"] = "Username-Password-Authentication"
+        ["connection"] = "Username-Password-Authentication"  // Auth0.com daki DB name bilgisi
     };
 
     var request = new HttpRequestMessage(HttpMethod.Post,
@@ -88,7 +89,7 @@ app.MapGet("/login", async (IHttpClientFactory httpClientFactory, CancellationTo
     {
         ["client_id"] = "Z0KCsihozKHhhFzVgUd58aLbMylXa3tt",
         ["client_secret"] = "bfBFjb3t_poH4LOOO14tElgO22571K9qlG1FjdiCzp0VtBU5RnZZxrgMJNsQC1sN",
-        ["username"] = "ahmetdilliblgsyr@gmail.com", // kullanıcı adı bilgisine email eklenmeli. Yoksa login işlemi başarısız olur.
+        ["username"] = "ahmetdilliblgsyr@gmail.com", // kullanıcı adı bilgisine email eklenmeli. Yoksa login işlemi başarısız olur. Auth0.com tarafında boyle ekliyor
         ["password"] = "Password12!",
         ["audience"] = "my-test-api",  //https://manage.auth0.com/ üzerinden API oluşturup(ona application access yetkisi de verip) audience kısmını buraya yazıyoruz.
         ["realm"] = "Username-Password-Authentication",
